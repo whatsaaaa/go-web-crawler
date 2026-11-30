@@ -9,6 +9,10 @@ import (
 	"golang.org/x/net/html"
 )
 
+func isHttpOrHttps(u *url.URL) bool {
+	return u != nil && (u.Scheme == "http" || u.Scheme == "https")
+}
+
 func main() {
 	visited := make(map[string]bool)
 	page, _ := url.Parse("https://whatsaaaa.github.io/")
@@ -39,7 +43,18 @@ func main() {
 			if err != nil {
 				continue // malformed href: skip it
 			}
-			found = append(found, page.ResolveReference(ref))
+
+			resolvedRef := page.ResolveReference(ref)
+
+			if resolvedRef.Host != page.Host {
+				continue
+			}
+
+			if !isHttpOrHttps(resolvedRef) {
+				continue
+			}
+
+			found = append(found, resolvedRef)
 		}
 	}
 

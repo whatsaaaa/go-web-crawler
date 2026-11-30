@@ -11,3 +11,8 @@ trim_trailing_whitespace = true
 # Two trailing spaces are a line break in Markdown
 [*.md]
 trim_trailing_whitespace = false
+
+# Go indents with tabs (gofmt, go mod)
+[{*.go,go.mod}]
+indent_style = tab
+indent_size = 4

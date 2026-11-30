@@ -10,3 +10,12 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 .idea
+
+# Go
+/go-web-crawler
+*.exe
+*.test
+*.out
+coverage.*
+go.work
+go.work.sum

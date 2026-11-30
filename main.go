@@ -3,6 +3,8 @@ package main
 import (
 	"log"
 	"net/http"
+	"net/url"
+	"strings"
 
 	"golang.org/x/net/html"
 )
@@ -21,6 +23,7 @@ func main() {
 		// handle error
 	}
 
+	var found []*url.URL
 	for n := range doc.Descendants() {
 		if n.Type != html.ElementNode || n.Data != "a" {
 			continue
@@ -29,8 +32,13 @@ func main() {
 			if a.Key != "href" {
 				continue
 			}
-
-			log.Print("URL: ", a.Val)
+			ref, err := url.Parse(strings.TrimSpace(a.Val))
+			if err != nil {
+				continue // malformed href: skip it
+			}
+			found = append(found, ref)
 		}
 	}
+
+	log.Println("Found: ", found)
 }

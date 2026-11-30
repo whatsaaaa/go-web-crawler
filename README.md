@@ -28,8 +28,8 @@ go vet ./...          # check for common mistakes
 
 Covers modules, structs, error handling, maps and tests.
 
-- [ ] Fetch a page with `net/http`
-- [ ] Pull out its links with `golang.org/x/net/html`
+- [x] Fetch a page with `net/http`
+- [x] Pull out its links with `golang.org/x/net/html`
 - [ ] Resolve each link against the page URL with `net/url`
 - [ ] Track visited pages in a map
 - [ ] Stay on one domain

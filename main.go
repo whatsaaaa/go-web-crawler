@@ -1,9 +1,10 @@
 package main
 
 import (
-	"io"
 	"log"
 	"net/http"
+
+	"golang.org/x/net/html"
 )
 
 func main() {
@@ -14,7 +15,22 @@ func main() {
 	}
 
 	defer resp.Body.Close()
-	body, err := io.ReadAll(resp.Body)
+	doc, err := html.Parse(resp.Body)
 
-	log.Println("Body:", body)
+	if err != nil {
+		// handle error
+	}
+
+	for n := range doc.Descendants() {
+		if n.Type != html.ElementNode || n.Data != "a" {
+			continue
+		}
+		for _, a := range n.Attr {
+			if a.Key != "href" {
+				continue
+			}
+
+			log.Print("URL: ", a.Val)
+		}
+	}
 }

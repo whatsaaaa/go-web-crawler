@@ -1,0 +1,21 @@
+.DS_Store
+Thumbs.db
+*.log
+*.local
+.env
+.env.*
+!.env.example
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+
+# Go
+/go-web-crawler
+*.exe
+*.test
+*.out
+coverage.*
+go.work
+go.work.sum

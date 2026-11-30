@@ -10,7 +10,9 @@ import (
 )
 
 func main() {
+	visited := make(map[string]bool)
 	page, _ := url.Parse("https://whatsaaaa.github.io/")
+	visited[page.String()] = true
 	resp, err := http.Get(page.String())
 
 	if err != nil {
@@ -42,4 +44,5 @@ func main() {
 	}
 
 	log.Println("Found: ", found)
+	log.Println("Visited: ", visited)
 }

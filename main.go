@@ -1,6 +1,7 @@
 package main
 
 import (
+	"io"
 	"log"
 	"net/http"
 )
@@ -8,6 +9,12 @@ import (
 func main() {
 	resp, err := http.Get("https://whatsaaaa.github.io/")
 
-	log.Println("Response: ", resp)
-	log.Println("Error: ", err)
+	if err != nil {
+		// handle error
+	}
+
+	defer resp.Body.Close()
+	body, err := io.ReadAll(resp.Body)
+
+	log.Println("Body:", body)
 }

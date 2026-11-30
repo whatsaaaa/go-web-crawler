@@ -30,7 +30,7 @@ Covers modules, structs, error handling, maps and tests.
 
 - [x] Fetch a page with `net/http`
 - [x] Pull out its links with `golang.org/x/net/html`
-- [ ] Resolve each link against the page URL with `net/url`
+- [x] Resolve each link against the page URL with `net/url`
 - [ ] Track visited pages in a map
 - [ ] Stay on one domain
 - [ ] Stop at a depth limit

@@ -10,7 +10,8 @@ import (
 )
 
 func main() {
-	resp, err := http.Get("https://whatsaaaa.github.io/")
+	page, _ := url.Parse("https://whatsaaaa.github.io/")
+	resp, err := http.Get(page.String())
 
 	if err != nil {
 		// handle error
@@ -36,7 +37,7 @@ func main() {
 			if err != nil {
 				continue // malformed href: skip it
 			}
-			found = append(found, ref)
+			found = append(found, page.ResolveReference(ref))
 		}
 	}
 

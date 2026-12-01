@@ -14,35 +14,22 @@ func isHttpOrHttps(u *url.URL) bool {
 	return u != nil && (u.Scheme == "http" || u.Scheme == "https")
 }
 
-func fetchPage(url string, c []byte) {
+func fetchPage(url string) ([]byte, error) {
 	res, err := http.Get(url)
 	if err != nil {
-		body := []byte("")
-		c = body
-		return
+		return nil, err
 	}
 	defer res.Body.Close()
-	body, err := io.ReadAll(res.Body)
-	if err != nil {
-		body = []byte("")
-	}
-	c = body
+	return io.ReadAll(res.Body)
 }
 
-func getHref(t html.Token) (ok bool, href string) {
+func getHref(t html.Token) (href string, ok bool) {
 	for _, a := range t.Attr {
 		if a.Key == "href" {
-			url, _ := url.Parse(a.Val)
-			if !isHttpOrHttps(url) {
-				ok = false
-				href = a.Val
-				return ok, href
-			}
-			href = a.Val
-			ok = true
+			return a.Val, true
 		}
 	}
-	return ok, href
+	return "", false
 }
 
 func parseHtml(page *url.URL, content []byte) ([]*url.URL, error) {
@@ -65,7 +52,7 @@ func parseHtml(page *url.URL, content []byte) ([]*url.URL, error) {
 			}
 
 			if t.Data == "a" {
-				ok, href := getHref(t)
+				href, ok := getHref(t)
 				if !ok {
 					continue
 				}
@@ -74,7 +61,11 @@ func parseHtml(page *url.URL, content []byte) ([]*url.URL, error) {
 				if err != nil {
 					continue // skip malformed links
 				}
-				found = append(found, page.ResolveReference(ref))
+				resolved := page.ResolveReference(ref)
+				if !isHttpOrHttps(resolved) {
+					continue
+				}
+				found = append(found, resolved)
 			}
 		}
 	}
@@ -84,9 +75,11 @@ func main() {
 	visited := make(map[string]bool)
 	page, _ := url.Parse("https://whatsaaaa.github.io/")
 	visited[page.String()] = true
-	c := []byte("")
 
-	fetchPage(page.String(), c)
+	c, err := fetchPage(page.String())
+	if err != nil {
+		log.Fatal(err)
+	}
 
 	found, _ := parseHtml(page, c)
 

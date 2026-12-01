@@ -15,17 +15,21 @@ type Fetcher interface {
 	Fetch(url string) (body string, urls []*url.URL, err error)
 }
 
-func Crawl(url string, depth int, fetcher Fetcher) {
+func Crawl(url string, depth int, fetcher Fetcher, visited map[string]bool) {
 	if depth <= 0 {
 		return
 	}
+	if visited[url] {
+		return
+	}
+	visited[url] = true
 	_, urls, err := fetcher.Fetch(url)
 	if err != nil {
 		fmt.Println(err)
 		return
 	}
 	for _, u := range urls {
-		Crawl(u.String(), depth-1, fetcher)
+		Crawl(u.String(), depth-1, fetcher, visited)
 	}
 }
 
@@ -112,5 +116,9 @@ func (httpFetcher) Fetch(rawURL string) (string, []*url.URL, error) {
 }
 
 func main() {
-	Crawl("https://whatsaaaa.github.io/", 4, httpFetcher{})
+	visited := make(map[string]bool)
+
+	Crawl("https://whatsaaaa.github.io/", 4, httpFetcher{}, visited)
+
+	fmt.Println("Visited: ", visited)
 }

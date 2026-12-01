@@ -2,13 +2,32 @@ package main
 
 import (
 	"bytes"
+	"fmt"
 	"io"
-	"log"
 	"net/http"
 	"net/url"
 
 	"golang.org/x/net/html"
 )
+
+type Fetcher interface {
+	// Fetch returns the body of URL and a slice of URLs found on that page.
+	Fetch(url string) (body string, urls []*url.URL, err error)
+}
+
+func Crawl(url string, depth int, fetcher Fetcher) {
+	if depth <= 0 {
+		return
+	}
+	_, urls, err := fetcher.Fetch(url)
+	if err != nil {
+		fmt.Println(err)
+		return
+	}
+	for _, u := range urls {
+		Crawl(u.String(), depth-1, fetcher)
+	}
+}
 
 func isHttpOrHttps(u *url.URL) bool {
 	return u != nil && (u.Scheme == "http" || u.Scheme == "https")
@@ -74,18 +93,24 @@ func parseHtml(page *url.URL, content []byte) ([]*url.URL, error) {
 	}
 }
 
-func main() {
-	visited := make(map[string]bool)
-	page, _ := url.Parse("https://whatsaaaa.github.io/")
-	visited[page.String()] = true
+type httpFetcher struct{}
 
-	c, err := fetchPage(page.String())
+func (httpFetcher) Fetch(rawURL string) (string, []*url.URL, error) {
+	page, err := url.Parse(rawURL)
 	if err != nil {
-		log.Fatal(err)
+		return "", nil, err
 	}
+	body, err := fetchPage(rawURL)
+	if err != nil {
+		return "", nil, err
+	}
+	urls, err := parseHtml(page, body)
+	if err != nil {
+		return "", nil, err
+	}
+	return string(body), urls, nil
+}
 
-	found, _ := parseHtml(page, c)
-
-	log.Println("Found: ", found)
-	log.Println("Visited: ", visited)
+func main() {
+	Crawl("https://whatsaaaa.github.io/", 4, httpFetcher{})
 }

@@ -32,7 +32,7 @@ Covers modules, structs, error handling, maps and tests.
 - [x] Pull out its links with `golang.org/x/net/html`
 - [x] Resolve each link against the page URL with `net/url`
 - [x] Track visited pages in a map
-- [ ] Stay on one domain
+- [x] Stay on one domain
 - [ ] Stop at a depth limit
 - [ ] Test against a fake site served by `httptest.Server`
 

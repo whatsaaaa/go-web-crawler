@@ -65,6 +65,9 @@ func parseHtml(page *url.URL, content []byte) ([]*url.URL, error) {
 				if !isHttpOrHttps(resolved) {
 					continue
 				}
+				if resolved.Host != page.Host {
+					continue
+				}
 				found = append(found, resolved)
 			}
 		}

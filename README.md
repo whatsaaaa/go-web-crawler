@@ -28,13 +28,13 @@ go vet ./...          # check for common mistakes
 
 Covers modules, structs, error handling, maps and tests.
 
-- [ ] Fetch a page with `net/http`
-- [ ] Pull out its links with `golang.org/x/net/html`
-- [ ] Resolve each link against the page URL with `net/url`
-- [ ] Track visited pages in a map
-- [ ] Stay on one domain
-- [ ] Stop at a depth limit
-- [ ] Test against a fake site served by `httptest.Server`
+- [x] Fetch a page with `net/http`
+- [x] Pull out its links with `golang.org/x/net/html`
+- [x] Resolve each link against the page URL with `net/url`
+- [x] Track visited pages in a map
+- [x] Stay on one domain
+- [x] Stop at a depth limit
+- [x] Test against a fake site served by `httptest.Server`
 
 ### Stage 2: concurrent
 
